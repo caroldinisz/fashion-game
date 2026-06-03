@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo de Vestir</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f4f4f4;
+}
+
+h1{
+    margin-top:20px;
+}
+
+.manequim{
+    position:relative;
+    width:400px;
+    height:600px;
+    margin:20px auto;
+}
+
+.camada{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+}
+
+.controles{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.grupo{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+    padding:10px 15px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Jogo de Vestir</h1>
+
+<div class="manequim">
+
+    <img src="corpo/manequim.png" class="camada">
+
+    <img id="blusa" src="blusas/blusa1.png" class="camada">
+
+    <img id="calca" src="calcas/calca1.png" class="camada">
+
+    <img id="sapato" src="sapatos/sapato1.png" class="camada">
+
+</div>
+
+<div class="controles">
+
+    <div class="grupo">
+        <h3>Blusa</h3>
+        <button onclick="trocarBlusa(-1)">◀</button>
+        <button onclick="trocarBlusa(1)">▶</button>
+    </div>
+
+    <div class="grupo">
+        <h3>Calça</h3>
+        <button onclick="trocarCalca(-1)">◀</button>
+        <button onclick="trocarCalca(1)">▶</button>
+    </div>
+
+    <div class="grupo">
+        <h3>Sapato</h3>
+        <button onclick="trocarSapato(-1)">◀</button>
+        <button onclick="trocarSapato(1)">▶</button>
+    </div>
+
+</div>
+
+<script>
+
+const blusas = [
+    "blusas/blusa1.png",
+    "blusas/blusa2.png",
+    "blusas/blusa3.png"
+];
+
+const calcas = [
+    "calcas/calca1.png",
+    "calcas/calca2.png",
+    "calcas/calca3.png"
+];
+
+const sapatos = [
+    "sapatos/sapato1.png",
+    "sapatos/sapato2.png",
+    "sapatos/sapato3.png"
+];
+
+let indiceBlusa = 0;
+let indiceCalca = 0;
+let indiceSapato = 0;
+
+function trocarBlusa(direcao){
+
+    indiceBlusa += direcao;
+
+    if(indiceBlusa < 0){
+        indiceBlusa = blusas.length - 1;
+    }
+
+    if(indiceBlusa >= blusas.length){
+        indiceBlusa = 0;
+    }
+
+    document.getElementById("blusa").src =
+        blusas[indiceBlusa];
+}
+
+function trocarCalca(direcao){
+
+    indiceCalca += direcao;
+
+    if(indiceCalca < 0){
+        indiceCalca = calcas.length - 1;
+    }
+
+    if(indiceCalca >= calcas.length){
+        indiceCalca = 0;
+    }
+
+    document.getElementById("calca").src =
+        calcas[indiceCalca];
+}
+
+function trocarSapato(direcao){
+
+    indiceSapato += direcao;
+
+    if(indiceSapato < 0){
+        indiceSapato = sapatos.length - 1;
+    }
+
+    if(indiceSapato >= sapatos.length){
+        indiceSapato = 0;
+    }
+
+    document.getElementById("sapato").src =
+        sapatos[indiceSapato];
+}
+
+</script>
+
+</body>
+</html>
